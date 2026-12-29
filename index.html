@@ -29,18 +29,80 @@ section{padding-top:clamp(90px,13vw,180px)}
 
 <style>
 header{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(20px,4vw,48px)}
-.logo{font:800 20px Unbounded,system-ui,sans-serif;text-decoration:none}
-#menu{position:relative;z-index:2}
-.top-acts{display:flex;gap:10px}.top-acts .li{position:relative;z-index:2;background:#0a66c2;border-color:#0a66c2;color:#fff}
+.logo{position:relative;z-index:4;font:800 20px Unbounded,system-ui,sans-serif;text-decoration:none}
+#menu{position:relative;z-index:4}
+.top-acts{position:relative;z-index:4;display:flex;gap:10px}.top-acts .li{background:#0a66c2;border-color:#0a66c2;color:#fff}
 header .pill{padding:9px 22px;background:var(--bg)}
-#nav{position:fixed;inset:0;background:var(--violet);display:flex;flex-direction:column;justify-content:center;padding:0 clamp(24px,8vw,120px);clip-path:circle(0 at calc(100% - 70px) 40px);visibility:hidden;transition:clip-path .7s cubic-bezier(.7,0,.2,1),visibility .7s;overflow:auto}
+header.nav-open #menu{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+#nav{position:fixed;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;padding:92px clamp(20px,5vw,64px) 36px;background:radial-gradient(640px circle at 12% 18%,rgba(58,160,255,.18),transparent 62%),radial-gradient(600px circle at 88% 82%,rgba(139,108,255,.22),transparent 62%),radial-gradient(460px circle at 76% 24%,rgba(255,79,154,.12),transparent 60%),rgba(12,13,20,.93);backdrop-filter:blur(24px) saturate(140%);-webkit-backdrop-filter:blur(24px) saturate(140%);clip-path:circle(0 at calc(100% - 70px) 40px);visibility:hidden;transition:clip-path .68s cubic-bezier(.7,0,.2,1),visibility .68s;overflow:auto}
+#nav::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.065) 1px,transparent 1px);background-size:28px 28px;pointer-events:none;mask-image:radial-gradient(ellipse at center,#000 35%,transparent 92%)}
 #nav.open{clip-path:circle(160% at calc(100% - 70px) 40px);visibility:visible}
-#nav a{font:800 clamp(30px,min(7vw,9vh),82px)/1.35 Unbounded,system-ui,sans-serif;text-decoration:none;color:#111219}
-#nav a:hover{color:#fff}
-#nav.open+#menu{background:#111219;border-color:#111219;color:#fff}
+.nav-inner{position:relative;z-index:1;width:100%;max-width:1180px;display:grid;grid-template-columns:1.35fr .85fr;gap:clamp(28px,5vw,72px);align-items:center}
+.nav-label{font:600 11px/1.4 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:14px}
+.nav-links{display:flex;flex-direction:column}
+.nav-item{position:relative;display:flex;align-items:center;gap:clamp(14px,2vw,24px);padding:clamp(12px,1.7vh,18px) 10px;border-bottom:1px solid color-mix(in srgb,var(--line) 85%,transparent);text-decoration:none;color:var(--ink);opacity:0;transform:translateY(22px);transition:opacity .45s ease,transform .45s cubic-bezier(.2,.8,.2,1),color .22s,border-color .22s,padding-left .26s cubic-bezier(.2,.8,.2,1)}
+.nav-item:first-child{border-top:1px solid color-mix(in srgb,var(--line) 85%,transparent)}
+#nav.open .nav-item{opacity:1;transform:none}
+#nav.open .nav-item:nth-child(1){transition-delay:.08s}
+#nav.open .nav-item:nth-child(2){transition-delay:.12s}
+#nav.open .nav-item:nth-child(3){transition-delay:.16s}
+#nav.open .nav-item:nth-child(4){transition-delay:.20s}
+#nav.open .nav-item:nth-child(5){transition-delay:.24s}
+#nav.open .nav-item:nth-child(6){transition-delay:.28s}
+.nav-num{font:600 12px/1 ui-monospace,Menlo,Consolas,monospace;color:var(--c);letter-spacing:.08em;min-width:26px}
+.nav-txt{font:800 clamp(24px,min(4.2vw,5.6vh),52px)/1.08 Unbounded,system-ui,sans-serif;letter-spacing:-.03em;transition:color .22s}
+.nav-arr{margin-left:auto;font:600 22px/1 Sora,system-ui,sans-serif;color:var(--c);opacity:0;transform:translate(-10px,4px);transition:opacity .22s,transform .24s cubic-bezier(.2,.8,.2,1)}
+.nav-item:hover,.nav-item:focus-visible,.nav-item.active{padding-left:20px;border-bottom-color:var(--c)}
+.nav-item:hover .nav-txt,.nav-item:focus-visible .nav-txt,.nav-item.active .nav-txt{color:var(--c)}
+.nav-item:hover .nav-arr,.nav-item:focus-visible .nav-arr,.nav-item.active .nav-arr{opacity:1;transform:translate(0,0)}
+.nav-side{display:flex;flex-direction:column;gap:16px;opacity:0;transform:translateY(24px);transition:opacity .5s ease .22s,transform .5s cubic-bezier(.2,.8,.2,1) .22s}
+#nav.open .nav-side{opacity:1;transform:none}
+.nav-preview{position:relative;border:1px solid var(--line);border-top:3px solid var(--c,var(--blue));border-radius:22px;padding:28px;min-height:220px;display:flex;flex-direction:column;justify-content:space-between;background:color-mix(in srgb,var(--panel) 78%,transparent);overflow:hidden;box-shadow:0 24px 60px -28px var(--c,var(--blue));transition:border-color .28s,box-shadow .28s}
+.nav-preview::before{content:"";position:absolute;inset:0;background:radial-gradient(280px circle at 90% 10%,color-mix(in srgb,var(--c,var(--blue)) 22%,transparent),transparent 70%);pointer-events:none}
+.nav-wm{position:absolute;right:18px;bottom:-14px;font:800 120px/1 Unbounded,system-ui,sans-serif;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--c,var(--blue)) 32%,transparent);pointer-events:none;user-select:none}
+.nav-ptag{position:relative;display:inline-flex;align-items:center;gap:8px;width:max-content;font:600 11px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--c,var(--blue));background:color-mix(in srgb,var(--c,var(--blue)) 14%,var(--bg));border:1px solid color-mix(in srgb,var(--c,var(--blue)) 40%,transparent);border-radius:99px;padding:7px 12px}
+.nav-ptag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c,var(--blue));box-shadow:0 0 8px var(--c,var(--blue))}
+.nav-ptitle{position:relative;margin-top:20px;font:800 22px/1.2 Unbounded,system-ui,sans-serif;color:var(--ink)}
+.nav-pdesc{position:relative;margin-top:10px;max-width:34ch;font-size:14.5px;line-height:1.6;color:var(--mute)}
+.nav-meta{border:1px solid var(--line);border-radius:18px;padding:20px 24px;background:color-mix(in srgb,var(--panel) 62%,transparent);display:flex;flex-direction:column;gap:10px}
+.nav-meta-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px}
+.nav-meta a{color:var(--ink);text-decoration:none;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+.nav-meta a:hover{color:var(--teal);border-bottom-color:var(--teal)}
+.nav-hint{font:600 11px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;color:var(--mute);display:inline-flex;align-items:center;gap:8px;margin-top:4px}
+.nav-hint kbd{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:4px 7px}
+@media(max-width:900px){#nav{align-items:flex-start;padding-top:88px}.nav-inner{grid-template-columns:1fr}.nav-preview{display:none}.nav-meta{margin-top:6px}}
 </style>
-<header><a class="logo" href="#home">AJ.</a>
-<nav id="nav" aria-label="Sections"><a href="#home">Home</a><a href="#cases">Company projects</a><a href="#apps">My apps</a><a href="#process">How I ship</a><a href="#about">About me</a><a href="#contact">Contact</a></nav>
+<header id="hdr"><a class="logo" href="#home">AJ.</a>
+<nav id="nav" aria-label="Sections">
+<div class="nav-inner">
+<div>
+<div class="nav-label">Navigate &middot; 06 Sections</div>
+<div class="nav-links" id="nav-links">
+<a class="nav-item active" href="#home" data-ni="0" style="--c:var(--blue)"><span class="nav-num">01</span><span class="nav-txt">Home</span><span class="nav-arr" aria-hidden="true">↗</span></a>
+<a class="nav-item" href="#cases" data-ni="1" style="--c:var(--violet)"><span class="nav-num">02</span><span class="nav-txt">Company projects</span><span class="nav-arr" aria-hidden="true">↗</span></a>
+<a class="nav-item" href="#apps" data-ni="2" style="--c:var(--pink)"><span class="nav-num">03</span><span class="nav-txt">My apps</span><span class="nav-arr" aria-hidden="true">↗</span></a>
+<a class="nav-item" href="#process" data-ni="3" style="--c:var(--coral)"><span class="nav-num">04</span><span class="nav-txt">How I ship</span><span class="nav-arr" aria-hidden="true">↗</span></a>
+<a class="nav-item" href="#about" data-ni="4" style="--c:var(--amber)"><span class="nav-num">05</span><span class="nav-txt">About me</span><span class="nav-arr" aria-hidden="true">↗</span></a>
+<a class="nav-item" href="#contact" data-ni="5" style="--c:var(--teal)"><span class="nav-num">06</span><span class="nav-txt">Contact</span><span class="nav-arr" aria-hidden="true">↗</span></a>
+</div>
+</div>
+<aside class="nav-side" aria-label="Section preview and quick contact">
+<div class="nav-preview" id="nav-prev" style="--c:var(--blue)">
+<div>
+<span class="nav-ptag" id="nav-ptag">Section 01</span>
+<div class="nav-ptitle" id="nav-ptitle">Home</div>
+<p class="nav-pdesc" id="nav-pdesc">Overview, rotating role title, career stat highlights and the interactive Integration Bus.</p>
+</div>
+<span class="nav-wm" id="nav-wm" aria-hidden="true">01</span>
+</div>
+<div class="nav-meta">
+<div class="nav-label" style="margin-bottom:2px">Direct Connect</div>
+<div class="nav-meta-row"><a href="mailto:aby.jo.me@gmail.com">aby.jo.me@gmail.com</a><a href="tel:+917907238508">+91 79072 38508</a></div>
+<div class="nav-hint"><kbd>ESC</kbd> to close &middot; Technical Lead, Siebel CRM</div>
+</div>
+</aside>
+</div>
+</nav>
 <span class="top-acts"><a class="pill li" href="https://www.linkedin.com/in/aby999/" target="_blank" rel="noopener">LinkedIn</a><button class="pill" id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button></span></header>
 
 <main>
@@ -294,10 +356,20 @@ footer{margin-top:100px;border-top:1px solid var(--line);padding:30px 0 90px;fon
 const $=i=>document.getElementById(i),all=s=>[...document.querySelectorAll(s)];
 let timer;
 /* menu */
-const nav=$('nav'),menu=$('menu');
-function setMenu(o){nav.classList.toggle('open',o);menu.textContent=o?'Close':'Menu';menu.setAttribute('aria-expanded',o)}
+const nav=$('nav'),menu=$('menu'),hdr=$('hdr'),navItems=all('.nav-item');
+const NP=[
+['01','Home','var(--blue)','Overview, rotating role title, career stat highlights and the interactive Integration Bus.'],
+['02','Company projects','var(--violet)','State of Hawaii DHS (Siebel 26.11) and AvMed Healthcare (Siebel 8.1 & 15.0) programmes.'],
+['03','My apps','var(--pink)','Case Creation Suite, SQL Generator and TDD Generator built to accelerate team delivery.'],
+['04','How I ship','var(--coral)','Interactive 6-step delivery workflow from requirements and design to production support.'],
+['05','About me','var(--amber)','9+ years in Siebel CRM, Speridian awards timeline, education and 16-skill Capability Matrix.'],
+['06','Contact','var(--teal)','Email form, copyable message helper, phone numbers and direct LinkedIn link.']];
+function setNavPrev(i){const [num,title,col,desc]=NP[i];navItems.forEach((a,k)=>a.classList.toggle('active',k===i));$('nav-prev').style.setProperty('--c',col);$('nav-ptag').textContent='Section '+num;$('nav-ptitle').textContent=title;$('nav-pdesc').textContent=desc;$('nav-wm').textContent=num}
+function setMenu(o){nav.classList.toggle('open',o);hdr.classList.toggle('nav-open',o);document.body.style.overflow=o?'hidden':'';menu.textContent=o?'Close':'Menu';menu.setAttribute('aria-expanded',o)}
 menu.onclick=()=>setMenu(!nav.classList.contains('open'));
-nav.onclick=e=>{if(e.target.tagName==='A')setMenu(false)};
+$('nav-links').onpointerover=e=>{const a=e.target.closest('.nav-item');if(a)setNavPrev(+a.dataset.ni)};
+$('nav-links').onfocusin=e=>{const a=e.target.closest('.nav-item');if(a)setNavPrev(+a.dataset.ni)};
+nav.onclick=e=>{if(e.target.closest('a'))setMenu(false)};
 addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
 /* workflow */
 const S=[
