@@ -16,19 +16,30 @@ h2{font-size:clamp(38px,7.5vw,104px)}
 h3{font-size:clamp(24px,3.4vw,46px);overflow-wrap:break-word}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--amber);outline-offset:3px}
-#gl{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:-2}
+#prog{position:fixed;top:0;left:0;height:3px;width:0;z-index:50;background:linear-gradient(90deg,var(--blue),var(--violet),var(--pink),var(--coral),var(--amber),var(--teal));box-shadow:0 0 12px rgba(58,160,255,.65);pointer-events:none}
+.spot{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(520px circle at var(--px,50%) var(--py,30%),rgba(58,160,255,.075),transparent 65%)}
 .wrap{max-width:1240px;margin:0 auto;padding-left:clamp(20px,4vw,48px);padding-right:clamp(20px,4vw,48px)}
-section{padding-top:clamp(90px,13vw,180px)}
-.lead{color:var(--mute);max-width:56ch;margin-top:20px}
-.pill{display:inline-block;border:1px solid var(--ink);background:none;color:var(--ink);border-radius:99px;padding:13px 28px;font:600 14px Sora,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:.25s}
-.pill:hover,.pill.solid{background:var(--ink);color:var(--bg)}.pill.solid:hover{background:var(--blue);border-color:var(--blue)}
+section{padding-top:clamp(90px,13vw,170px)}
+.sec-eye{display:inline-flex;align-items:center;gap:8px;font:600 11px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--c,var(--blue));margin-bottom:14px}
+.sec-eye::before{content:"";width:22px;height:2px;border-radius:99px;background:var(--c,var(--blue))}
+.lead{color:var(--mute);max-width:58ch;margin-top:20px}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--ink);background:none;color:var(--ink);border-radius:99px;padding:13px 28px;font:600 14px Sora,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:.25s}
+.pill:hover,.pill.solid{background:var(--ink);color:var(--bg);transform:translateY(-2px)}.pill.solid:hover{background:var(--blue);border-color:var(--blue);box-shadow:0 12px 28px -10px var(--blue)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
 </style>
 </head>
 <body>
+<div id="prog" aria-hidden="true"></div>
+<div class="spot" aria-hidden="true"></div>
 <canvas id="gl" aria-hidden="true"></canvas>
 
 <style>
-header{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(20px,4vw,48px)}
+header{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:16px clamp(20px,4vw,48px)}
+header::before{content:"";position:absolute;inset:0;z-index:2;background:rgba(15,16,24,.78);border-bottom:1px solid color-mix(in srgb,var(--line) 80%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);opacity:0;pointer-events:none;transition:opacity .3s}
+header.scrolled::before{opacity:1}
+header.nav-open::before{opacity:0}
 .logo{position:relative;z-index:4;font:800 20px Unbounded,system-ui,sans-serif;text-decoration:none}
 #menu{position:relative;z-index:4}
 .top-acts{position:relative;z-index:4;display:flex;gap:10px}.top-acts .li{background:#0a66c2;border-color:#0a66c2;color:#fff}
@@ -107,19 +118,28 @@ header.nav-open #menu{background:var(--ink);border-color:var(--ink);color:var(--
 
 <main>
 <style>
-.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:90px;padding-bottom:70px}
-.hero h1{font-size:clamp(58px,11vw,168px)}
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:104px;padding-bottom:76px}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;width:max-content;max-width:100%;padding:8px 15px;border-radius:99px;border:1px solid color-mix(in srgb,var(--blue) 42%,var(--line));background:color-mix(in srgb,var(--panel) 74%,transparent);backdrop-filter:blur(10px);font:600 11px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);margin-bottom:26px}
+.hero-badge i{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 12px var(--teal);animation:bus-blink 2s ease-in-out infinite}
+.hero h1{font-size:clamp(58px,11vw,164px)}
 .hero h1 span{display:block;width:max-content;max-width:100%}
-.hero h1 span+span{color:transparent;-webkit-text-stroke:2px var(--ink)}
-.hero .role{font:500 clamp(16px,2.2vw,26px)/1.5 Unbounded,system-ui,sans-serif;margin:28px 0 8px;color:var(--blue);min-height:1.5em}
+.hero h1 span+span{background:linear-gradient(110deg,var(--blue) 0%,var(--violet) 48%,var(--pink) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .role{display:flex;align-items:center;gap:4px;font:500 clamp(16px,2.2vw,26px)/1.5 Unbounded,system-ui,sans-serif;margin:28px 0 8px;color:var(--blue);min-height:1.5em;transition:opacity .28s,transform .28s}
+.hero .role.swap{opacity:0;transform:translateY(6px)}
 .hero .acts{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
-@media(max-width:860px){.hero{justify-content:flex-end}}
+.scroll-cue{position:absolute;left:clamp(20px,4vw,48px);bottom:28px;display:inline-flex;align-items:center;gap:10px;font:600 11px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);transition:opacity .35s}
+.scroll-cue.gone{opacity:0;pointer-events:none}
+.scroll-cue b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:99px;border:1px solid var(--line);font:400 13px/1 Sora,system-ui,sans-serif;color:var(--ink);animation:cue-bob 1.8s ease-in-out infinite}
+@keyframes cue-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+@media(max-width:860px){.hero{justify-content:flex-end}.scroll-cue{display:none}}
 </style>
 <section class="hero wrap" id="home" data-shape="0">
+<div class="hero-badge"><i aria-hidden="true"></i>Siebel CRM &middot; Enterprise Integration &middot; Automation</div>
 <h1><span>Aby</span><span>Jose</span></h1>
 <p class="role" id="role">Technical Lead, Siebel CRM</p>
 <p class="lead">I build enterprise CRM for healthcare and the public sector, connect it to everything around it, and write the tools that make my team faster.</p>
 <div class="acts"><a class="pill solid" href="#cases">See my work</a><a class="pill" href="#about">About me</a></div>
+<a class="scroll-cue" id="scroll-cue" href="#cases">Scroll to explore<b aria-hidden="true">↓</b></a>
 </section>
 
 <style>
@@ -173,87 +193,133 @@ main{overflow-x:clip}
 </div>
 
 <style>
-.proj{display:grid;grid-template-columns:1fr 1.2fr;gap:24px 56px;margin-top:56px;background:color-mix(in srgb,var(--panel) 90%,transparent);border-radius:18px;border-top:6px solid var(--c);padding:clamp(22px,4vw,48px)}
-.proj .meta{margin-top:16px;color:var(--mute);font-size:15px}
-.proj .intro{align-self:end;font-size:19px}
-.groups{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:28px 56px;border-top:1px solid var(--line);padding-top:28px}
-.proj h4{font:600 17px Sora,system-ui,sans-serif;color:var(--c);margin-bottom:8px}
-.proj ul{padding-left:20px;color:var(--mute);font-size:15px}.proj li{margin-bottom:6px}.proj li::marker{color:var(--c)}
-@media(max-width:860px){.proj,.groups{grid-template-columns:1fr}}
-.case{display:grid;grid-template-columns:1fr 1fr;gap:28px 56px;align-items:center;margin-top:clamp(70px,10vw,140px)}
+.proj{position:relative;display:grid;grid-template-columns:1.05fr 1.15fr;gap:28px 52px;margin-top:48px;background:color-mix(in srgb,var(--panel) 84%,transparent);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:24px;padding:clamp(24px,4vw,46px);backdrop-filter:blur(12px);overflow:hidden;box-shadow:0 28px 70px -36px color-mix(in srgb,var(--c) 55%,transparent);transition:border-color .28s,transform .28s}
+.proj::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at 92% 4%,color-mix(in srgb,var(--c) 16%,transparent),transparent 65%);pointer-events:none}
+.proj::after{content:"";position:absolute;inset:0;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--c) 12%,transparent),transparent 65%);opacity:0;pointer-events:none;transition:opacity .3s}
+.proj:hover{border-color:color-mix(in srgb,var(--c) 70%,var(--line));transform:translateY(-3px)}
+.proj:hover::after{opacity:1}
+.proj-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.proj-tags span{font:600 11px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.05em;padding:7px 11px;border-radius:99px;border:1px solid color-mix(in srgb,var(--c) 38%,var(--line));background:color-mix(in srgb,var(--bg) 82%,transparent);color:var(--ink)}
+.proj-tags span.hi{background:color-mix(in srgb,var(--c) 16%,var(--bg));color:var(--c);border-color:color-mix(in srgb,var(--c) 50%,transparent)}
+.proj .intro{position:relative;align-self:end;font-size:18.5px;line-height:1.65;color:var(--ink);border-left:2px solid var(--c);padding-left:20px}
+.groups{position:relative;grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:14px;border-top:1px solid color-mix(in srgb,var(--line) 85%,transparent);padding-top:26px}
+.grp{background:color-mix(in srgb,var(--bg) 62%,transparent);border:1px solid color-mix(in srgb,var(--line) 82%,transparent);border-radius:16px;padding:18px 20px;transition:border-color .22s,background .22s}
+.grp:hover{border-color:color-mix(in srgb,var(--c) 55%,var(--line));background:color-mix(in srgb,var(--c) 6%,var(--bg))}
+.proj h4{display:flex;align-items:center;gap:8px;font:600 14.5px Sora,system-ui,sans-serif;color:var(--c);margin-bottom:10px}
+.proj h4::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
+.proj ul{padding-left:18px;color:var(--mute);font-size:14.5px;line-height:1.6}.proj li{margin-bottom:6px}.proj li::marker{color:var(--c)}
+@media(max-width:860px){.proj,.groups{grid-template-columns:1fr}.proj .intro{border-left:0;border-top:2px solid var(--c);padding:16px 0 0}}
+.case{display:grid;grid-template-columns:1fr 1fr;gap:28px 56px;align-items:center;margin-top:clamp(70px,9vw,126px)}
 .case:nth-of-type(odd) .vis{order:-1}
-.num{display:block;font:800 clamp(64px,9vw,132px)/1 Unbounded,system-ui,sans-serif;color:transparent;-webkit-text-stroke:2px var(--c);margin-bottom:14px}
+.num{display:block;font:800 clamp(58px,8vw,116px)/1 Unbounded,system-ui,sans-serif;color:transparent;-webkit-text-stroke:2px var(--c);margin-bottom:14px;opacity:.92}
 .case .txt>p{margin-top:16px;color:var(--mute)}
 .case ul{margin:16px 0 0 20px;color:var(--mute)}.case li::marker{color:var(--c)}
-.case .stack{font-size:14px;border-top:1px solid var(--line);padding-top:14px;color:var(--ink)!important}
+.stack-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.stack-pills span{font:600 11.5px/1 ui-monospace,Menlo,Consolas,monospace;padding:7px 12px;border-radius:99px;border:1px solid color-mix(in srgb,var(--c) 38%,var(--line));background:color-mix(in srgb,var(--c) 10%,var(--bg));color:var(--ink)}
 .vis{perspective:900px;min-width:0}
-.tilt{background:color-mix(in srgb,var(--panel) 88%,transparent);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:18px;padding:clamp(20px,3vw,34px);min-height:340px;display:flex;flex-direction:column;justify-content:center;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .2s;box-shadow:0 30px 80px -30px var(--c)}
-.tilt svg{width:100%;height:auto;display:block}
-.saved{font:800 clamp(20px,2.4vw,30px)/1.3 Unbounded,system-ui,sans-serif;color:var(--c);margin-bottom:22px}
-.saved small{display:block;font:400 14px Sora,system-ui,sans-serif;color:var(--mute)}
-.demo{font-size:14px;min-height:190px}
-.form p{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:center;margin-bottom:12px}
-.form b{height:14px;border-radius:9px;background:var(--line);overflow:hidden;position:relative}
-.form b::after{content:"";position:absolute;inset:0;background:var(--c);transform-origin:left;transform:scaleX(0);transition:transform .5s}
+.tilt{position:relative;background:color-mix(in srgb,var(--panel) 86%,transparent);border:1px solid color-mix(in srgb,var(--c) 32%,var(--line));border-radius:22px;padding:0;min-height:350px;display:flex;flex-direction:column;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .2s,box-shadow .28s;box-shadow:0 32px 80px -32px var(--c);backdrop-filter:blur(12px);overflow:hidden}
+.tilt:hover{box-shadow:0 36px 90px -24px var(--c)}
+.win-bar{display:flex;align-items:center;gap:10px;padding:12px 18px;border-bottom:1px solid color-mix(in srgb,var(--line) 85%,transparent);background:color-mix(in srgb,var(--bg) 72%,transparent)}
+.win-dots{display:inline-flex;gap:6px}.win-dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.win-dots i:nth-child(1){background:#ff5f57}.win-dots i:nth-child(2){background:#febc2e}.win-dots i:nth-child(3){background:#28c840}
+.win-title{margin-left:auto;font:600 11px/1 ui-monospace,Menlo,Consolas,monospace;color:var(--mute);letter-spacing:.04em}
+.win-body{flex:1;padding:clamp(20px,3vw,30px);display:flex;flex-direction:column;justify-content:center}
+.saved{font:800 clamp(20px,2.3vw,28px)/1.3 Unbounded,system-ui,sans-serif;color:var(--c);margin-bottom:22px}
+.saved small{display:block;font:600 11px/1.4 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.demo{font-size:14px;min-height:175px}
+.form p{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:center;margin-bottom:14px}
+.form b{height:13px;border-radius:9px;background:var(--line);overflow:hidden;position:relative}
+.form b::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 55%,#fff));transform-origin:left;transform:scaleX(0);transition:transform .5s}
 .form .on b::after{transform:scaleX(1)}
-.ask{border:1px solid var(--c);border-radius:10px;padding:8px 12px;margin-bottom:12px}
-.demo pre{font:13px/1.7 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word;color:var(--teal)}
-.checks p{padding:9px 0;border-bottom:1px solid var(--line);opacity:.3;transition:.4s}
+.ask{border:1px solid color-mix(in srgb,var(--c) 55%,var(--line));background:color-mix(in srgb,var(--bg) 72%,transparent);border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:13.5px}
+.demo pre{font:13px/1.7 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word;color:var(--teal);background:color-mix(in srgb,var(--bg) 68%,transparent);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.checks p{padding:10px 0;border-bottom:1px solid var(--line);opacity:.32;transition:.4s}
 .checks p::before{content:"○";display:inline-block;width:28px}
-.checks p.on{opacity:1}.checks p.on::before{content:"✓";color:var(--c)}
+.checks p.on{opacity:1}.checks p.on::before{content:"✓";color:var(--c);font-weight:700}
 .note{font-size:12px;color:var(--mute);margin-top:12px}
 @media(max-width:860px){.case{grid-template-columns:1fr}.case:nth-of-type(odd) .vis{order:0}}
 </style>
 <section id="cases" data-shape="1"><div class="wrap">
-<h2>Company projects.</h2>
-<p class="lead">Client programmes I've worked on as part of my company.</p>
+<div class="sec-eye rv" style="--c:var(--blue)">Selected Work &middot; 02 Programmes</div>
+<h2 class="rv">Company projects.</h2>
+<p class="lead rv">Client programmes I've worked on as part of my company.</p>
 
-<article class="proj" style="--c:var(--blue)"><div><span class="num">01</span><h3>State of Hawaii, Department of Human Services</h3><p class="meta">Technical Lead / Senior Siebel Developer<br>Speridian Technologies, 2020 to present<br>Siebel 26.11</p></div><p class="intro">Design, development and support of enterprise Siebel CRM solutions for a large-scale healthcare platform in the US.</p><div class="groups"><div><h4>Leadership</h4><ul><li>Guide the team through scripting, configuration and workflow implementation.</li><li>Mentor developers and coordinate cross-functional, onshore and offshore teams.</li><li>Review technical designs and unit test cases.</li></ul></div><div><h4>Siebel and UI</h4><ul><li>Direct CRM customisation for the US healthcare domain.</li><li>Oversee Task-Based UIs and modernised Open UI interfaces.</li><li>Architect workflows and complex business rules that automate critical processes, improving efficiency and compliance.</li></ul></div><div><h4>Integration and data</h4><ul><li>Own the EAI integration strategy with third-party systems over XML, SOAP and REST.</li><li>Direct advanced Oracle SQL design and database performance tuning.</li><li>Lead large-scale data migration with Siebel EIM.</li></ul></div><div><h4>Delivery</h4><ul><li>Guide issue analysis through SIT and UAT.</li><li>Work with business and design teams to turn requirements into technical solutions.</li><li>Ensure date-range logic and calculation-driven rules are accurate.</li></ul></div></div></article>
+<article class="proj rv" style="--c:var(--blue)"><div style="position:relative"><span class="num">01</span><h3>State of Hawaii, Department of Human Services</h3><div class="proj-tags"><span class="hi">Siebel 26.11</span><span>Technical Lead / Senior Siebel Developer</span><span>Speridian Technologies</span><span>2020 to present</span></div></div><p class="intro">Design, development and support of enterprise Siebel CRM solutions for a large-scale healthcare platform in the US.</p><div class="groups"><div class="grp"><h4>Leadership</h4><ul><li>Guide the team through scripting, configuration and workflow implementation.</li><li>Mentor developers and coordinate cross-functional, onshore and offshore teams.</li><li>Review technical designs and unit test cases.</li></ul></div><div class="grp"><h4>Siebel and UI</h4><ul><li>Direct CRM customisation for the US healthcare domain.</li><li>Oversee Task-Based UIs and modernised Open UI interfaces.</li><li>Architect workflows and complex business rules that automate critical processes, improving efficiency and compliance.</li></ul></div><div class="grp"><h4>Integration and data</h4><ul><li>Own the EAI integration strategy with third-party systems over XML, SOAP and REST.</li><li>Direct advanced Oracle SQL design and database performance tuning.</li><li>Lead large-scale data migration with Siebel EIM.</li></ul></div><div class="grp"><h4>Delivery</h4><ul><li>Guide issue analysis through SIT and UAT.</li><li>Work with business and design teams to turn requirements into technical solutions.</li><li>Ensure date-range logic and calculation-driven rules are accurate.</li></ul></div></div></article>
 
-<article class="proj" style="--c:var(--pink)"><div><span class="num">02</span><h3>AvMed Healthcare</h3><p class="meta">Siebel Developer<br>Benefitalign Technologies, a Speridian company, 2016 to 2020<br>Siebel 8.1 and 15.0</p></div><p class="intro">Configuration and customisation of Siebel CRM for a US healthcare client as business needs evolved.</p><div class="groups"><div><h4>Configuration</h4><ul><li>Built and customised applets, business components, workflows and screens.</li><li>Supported system upgrades and migrations.</li><li>Designed workflows that reduced manual effort.</li></ul></div><div><h4>Integration and data</h4><ul><li>Delivered real-time data exchange with external systems using REST, SOAP and EAI.</li><li>Developed and optimised complex Oracle SQL queries.</li><li>Managed large-scale data migrations with Siebel EIM.</li></ul></div><div><h4>Quality</h4><ul><li>Led unit, integration and end-to-end testing.</li><li>Drove issue resolution to keep the application reliable.</li></ul></div><div><h4>Documentation and teamwork</h4><ul><li>Wrote technical design documents, user manuals and operating procedures.</li><li>Worked with analysts, project managers and developers in Agile delivery.</li></ul></div></div></article>
+<article class="proj rv" style="--c:var(--pink)"><div style="position:relative"><span class="num">02</span><h3>AvMed Healthcare</h3><div class="proj-tags"><span class="hi">Siebel 8.1 &amp; 15.0</span><span>Siebel Developer</span><span>Benefitalign Technologies</span><span>2016 to 2020</span></div></div><p class="intro">Configuration and customisation of Siebel CRM for a US healthcare client as business needs evolved.</p><div class="groups"><div class="grp"><h4>Configuration</h4><ul><li>Built and customised applets, business components, workflows and screens.</li><li>Supported system upgrades and migrations.</li><li>Designed workflows that reduced manual effort.</li></ul></div><div class="grp"><h4>Integration and data</h4><ul><li>Delivered real-time data exchange with external systems using REST, SOAP and EAI.</li><li>Developed and optimised complex Oracle SQL queries.</li><li>Managed large-scale data migrations with Siebel EIM.</li></ul></div><div class="grp"><h4>Quality</h4><ul><li>Led unit, integration and end-to-end testing.</li><li>Drove issue resolution to keep the application reliable.</li></ul></div><div class="grp"><h4>Documentation and teamwork</h4><ul><li>Wrote technical design documents, user manuals and operating procedures.</li><li>Worked with analysts, project managers and developers in Agile delivery.</li></ul></div></div></article>
 
 </div></section>
 
 <section id="apps" data-shape="1"><div class="wrap">
-<h2>Apps I built.</h2>
-<p class="lead">Three tools I built myself to make everyday work easier.</p>
+<div class="sec-eye rv" style="--c:var(--pink)">Self-Built Tooling &middot; 03 Apps</div>
+<h2 class="rv">Apps I built.</h2>
+<p class="lead rv">Three tools I built myself to make everyday work easier.</p>
 
-<article class="case tool" style="--c:var(--violet)"><div class="txt"><span class="num">03</span><h3>Case Creation Suite</h3><p>Automates test case creation across Siebel Open UI and AEM Adaptive Forms: a browser extension that fills the whole journey, and a desktop app that sends SOAP payloads in batches.</p><p class="stack">JavaScript, Manifest V3, Python, PySide6, SOAP, lxml</p></div>
-<div class="vis"><div class="tilt"><p class="saved"><small>Creating a test case</small>20+ min to under 60 sec</p><div class="demo form" data-demo="case"><p><span>Contact</span><b></b></p><p><span>Language</span><b></b></p><p><span>Household</span><b></b></p><p><span>Demographics</span><b></b></p></div></div></div></article>
+<article class="case tool rv" style="--c:var(--violet)"><div class="txt"><span class="num">03</span><h3>Case Creation Suite</h3><p>Automates test case creation across Siebel Open UI and AEM Adaptive Forms: a browser extension that fills the whole journey, and a desktop app that sends SOAP payloads in batches.</p><div class="stack-pills"><span>JavaScript</span><span>Manifest V3</span><span>Python</span><span>PySide6</span><span>SOAP</span><span>lxml</span></div></div>
+<div class="vis"><div class="tilt"><div class="win-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-title">case-creation-suite.ext</span></div><div class="win-body"><p class="saved"><small>Creating a test case</small>20+ min to under 60 sec</p><div class="demo form" data-demo="case"><p><span>Contact</span><b></b></p><p><span>Language</span><b></b></p><p><span>Household</span><b></b></p><p><span>Demographics</span><b></b></p></div></div></div></div></article>
 
-<article class="case tool" style="--c:var(--coral)"><div class="txt"><span class="num">04</span><h3>SQL Generator</h3><p>Turns plain-English questions into Oracle SQL for Siebel's complex schema, working out joins across bridge tables with a schema graph.</p><p class="stack">Python, PySide6, Google Gemini API</p></div>
-<div class="vis"><div class="tilt"><p class="saved"><small>Writing a query</small>30 min to under 10 sec</p><div class="demo" data-demo="sql"><p class="ask">Find active cases with over 3 members</p><pre>SELECT c.CASE_NUM, COUNT(*) AS MEMBERS
+<article class="case tool rv" style="--c:var(--coral)"><div class="txt"><span class="num">04</span><h3>SQL Generator</h3><p>Turns plain-English questions into Oracle SQL for Siebel's complex schema, working out joins across bridge tables with a schema graph.</p><div class="stack-pills"><span>Python</span><span>PySide6</span><span>Google Gemini API</span></div></div>
+<div class="vis"><div class="tilt"><div class="win-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-title">sql-generator.py</span></div><div class="win-body"><p class="saved"><small>Writing a query</small>30 min to under 10 sec</p><div class="demo" data-demo="sql"><p class="ask">Find active cases with over 3 members</p><pre>SELECT c.CASE_NUM, COUNT(*) AS MEMBERS
 FROM S_CASE c
 JOIN S_CASE_PER cp ON cp.CASE_ID = c.ROW_ID
 WHERE c.CASE_STAT_CD = 'Active'
 GROUP BY c.ROW_ID, c.CASE_NUM
-HAVING COUNT(*) &gt; 3;</pre></div><p class="note">Illustrative demo</p></div></div></article>
+HAVING COUNT(*) &gt; 3;</pre></div><p class="note">Illustrative demo</p></div></div></div></article>
 
-<article class="case tool" style="--c:var(--teal)"><div class="txt"><span class="num">05</span><h3>TDD Generator</h3><p>Creates technical design documents and unit test scaffolding from functional stories or interface specifications, before any code is written.</p><p class="stack">Google Antigravity, Gemini, PyTest, Jest, Mermaid</p></div>
-<div class="vis"><div class="tilt"><p class="saved"><small>Writing a technical design</small>3 days to under 2 hours</p><div class="demo checks" data-demo="tdd"><p>Design document drafted</p><p>Test: null payload</p><p>Test: boundary dates</p><p>Test: error response</p></div><p class="note">Illustrative demo</p></div></div></article>
+<article class="case tool rv" style="--c:var(--teal)"><div class="txt"><span class="num">05</span><h3>TDD Generator</h3><p>Creates technical design documents and unit test scaffolding from functional stories or interface specifications, before any code is written.</p><div class="stack-pills"><span>Google Antigravity</span><span>Gemini</span><span>PyTest</span><span>Jest</span><span>Mermaid</span></div></div>
+<div class="vis"><div class="tilt"><div class="win-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-title">tdd-generator.md</span></div><div class="win-body"><p class="saved"><small>Writing a technical design</small>3 days to under 2 hours</p><div class="demo checks" data-demo="tdd"><p>Design document drafted</p><p>Test: null payload</p><p>Test: boundary dates</p><p>Test: error response</p></div><p class="note">Illustrative demo</p></div></div></div></article>
 </div></section>
 
 <style>
-.steps{display:flex;flex-wrap:wrap;gap:12px;margin-top:44px}
-.steps button{flex:1 1 150px;background:var(--panel);border:1px solid var(--line);border-bottom:5px solid var(--c);border-radius:14px;color:var(--ink);font:600 15px Sora,system-ui,sans-serif;padding:20px 12px;cursor:pointer;transition:.25s}
-.steps button:hover{transform:translateY(-6px)}
-.steps button[aria-pressed=true]{background:var(--c);color:#111219;transform:translateY(-10px)}
-.detail{margin-top:20px;background:color-mix(in srgb,var(--panel) 90%,transparent);border-radius:18px;padding:clamp(22px,3vw,40px);min-height:200px}
-.detail h3{font-size:clamp(20px,2.6vw,32px);margin-bottom:12px}
+.pipe-wrap{margin-top:46px;position:relative}
+.pipe-rail{position:absolute;left:24px;right:24px;top:36px;height:2px;background:var(--line);border-radius:99px;overflow:hidden;pointer-events:none}
+.pipe-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--blue),var(--violet),var(--pink),var(--coral),var(--amber),var(--teal));transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.steps{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.steps button{position:relative;background:color-mix(in srgb,var(--panel) 88%,transparent);border:1px solid var(--line);border-radius:16px;color:var(--mute);font:600 14px Sora,system-ui,sans-serif;padding:18px 10px 16px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px;transition:transform .24s,border-color .24s,background .24s,color .24s,box-shadow .24s;backdrop-filter:blur(10px)}
+.steps button b{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;font:600 12px/1 ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border:1px solid color-mix(in srgb,var(--c) 45%,var(--line));color:var(--c);transition:.24s}
+.steps button:hover{transform:translateY(-4px);border-color:var(--c);color:var(--ink)}
+.steps button[aria-pressed=true]{background:color-mix(in srgb,var(--c) 14%,var(--panel));border-color:var(--c);color:var(--ink);transform:translateY(-7px);box-shadow:0 18px 40px -18px var(--c)}
+.steps button[aria-pressed=true] b{background:var(--c);color:#111219;border-color:var(--c);box-shadow:0 0 18px var(--c)}
+.steps button.done b{border-color:var(--c);color:var(--ink);background:color-mix(in srgb,var(--c) 24%,var(--bg))}
+.detail{position:relative;margin-top:20px;background:color-mix(in srgb,var(--panel) 86%,transparent);border:1px solid var(--line);border-top:3px solid var(--c,var(--blue));border-radius:22px;padding:clamp(26px,3.5vw,42px);min-height:190px;overflow:hidden;backdrop-filter:blur(12px);transition:border-color .3s}
+.detail::before{content:"";position:absolute;inset:0;background:radial-gradient(360px circle at 92% 10%,color-mix(in srgb,var(--c,var(--blue)) 18%,transparent),transparent 70%);pointer-events:none}
+.detail-wm{position:absolute;right:24px;bottom:-18px;font:800 clamp(90px,13vw,150px)/1 Unbounded,system-ui,sans-serif;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--c,var(--blue)) 24%,transparent);pointer-events:none;user-select:none}
+.detail-tag{position:relative;display:inline-flex;align-items:center;gap:8px;font:600 11px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--c,var(--blue));margin-bottom:14px}
+.detail-tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c,var(--blue));box-shadow:0 0 10px var(--c,var(--blue))}
+.detail h3{position:relative;font-size:clamp(24px,3vw,38px);margin-bottom:12px}
+.detail p{position:relative;max-width:62ch;color:var(--ink);font-size:17px;line-height:1.65}
+.detail-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:color-mix(in srgb,var(--line) 60%,transparent)}
+.detail-bar i{display:block;height:100%;width:0%;background:var(--c,var(--blue))}
+.detail-bar.run i{animation:step-prog 2s linear forwards}
+@keyframes step-prog{from{width:0%}to{width:100%}}
+.pipe-acts{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:22px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(3,1fr)}.pipe-rail{display:none}}
+@media(max-width:520px){.steps{grid-template-columns:repeat(2,1fr)}}
 </style>
 <section id="process" data-shape="2"><div class="wrap">
-<h2>How I ship.</h2>
-<p class="lead">Six steps from a first conversation to a system in production. Pick one, or run them all.</p>
+<div class="sec-eye rv" style="--c:var(--coral)">Delivery Pipeline &middot; 06 Stages</div>
+<h2 class="rv">How I ship.</h2>
+<p class="lead rv">Six steps from a first conversation to a system in production. Pick one, or run them all.</p>
+<div class="pipe-wrap rv">
+<div class="pipe-rail" aria-hidden="true"><div class="pipe-fill" id="pipe-fill"></div></div>
 <div class="steps" id="steps"></div>
-<div class="detail" id="detail" aria-live="polite"></div>
-<p style="margin-top:22px"><button class="pill" id="run" type="button">Run the workflow</button></p>
+</div>
+<div class="detail rv" id="detail" aria-live="polite"></div>
+<div class="pipe-acts rv"><button class="pill solid" id="run" type="button">Run the workflow</button></div>
 </div></section>
 
 <style>
-.about{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;margin-top:40px}
-.big{font:500 clamp(20px,2.6vw,32px)/1.5 Unbounded,system-ui,sans-serif}
+.about{display:grid;grid-template-columns:1.1fr 1fr;gap:48px 56px;margin-top:44px;align-items:start}
+.big{font:500 clamp(21px,2.5vw,32px)/1.5 Unbounded,system-ui,sans-serif}
 .big b{color:var(--amber);font-weight:500}
-.tl{list-style:none}.tl li{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:110px 1fr;gap:14px;font-size:15px}.tl time{color:var(--blue);font-weight:600}
+.tl{position:relative;list-style:none;padding-left:28px}
+.tl::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,var(--amber),var(--blue),var(--teal));opacity:.55;border-radius:99px}
+.tl li{position:relative;padding:0 0 18px 0;font-size:15px;color:var(--ink)}
+.tl li::before{content:"";position:absolute;left:-26px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--c,var(--blue));border:2px solid var(--bg);box-shadow:0 0 12px var(--c,var(--blue))}
+.tl-meta{display:flex;align-items:center;gap:10px;margin-bottom:3px}
+.tl time{font:600 12px/1 ui-monospace,Menlo,Consolas,monospace;color:var(--c,var(--blue));letter-spacing:.04em}
+.tl-tag{font:600 10px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.09em;text-transform:uppercase;padding:4px 8px;border-radius:99px;border:1px solid color-mix(in srgb,var(--c,var(--blue)) 45%,transparent);background:color-mix(in srgb,var(--c,var(--blue)) 14%,transparent);color:var(--c,var(--blue))}
+.tl-card{background:color-mix(in srgb,var(--panel) 65%,transparent);border:1px solid color-mix(in srgb,var(--line) 80%,transparent);border-radius:14px;padding:12px 16px;transition:border-color .22s,transform .22s}
+.tl-card:hover{border-color:var(--c,var(--blue));transform:translateX(4px)}
 .skills-wrap{margin-top:56px}
 .skills-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
 .skills-label{font:600 11px/1.4 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
@@ -279,11 +345,19 @@ HAVING COUNT(*) &gt; 3;</pre></div><p class="note">Illustrative demo</p></div></
 @media(max-width:860px){.about{grid-template-columns:1fr}.skill-grid{grid-template-columns:1fr}}
 </style>
 <section id="about" data-shape="3"><div class="wrap">
-<h2>About me.</h2>
+<div class="sec-eye rv" style="--c:var(--amber)">Profile &middot; Experience &amp; Recognition</div>
+<h2 class="rv">About me.</h2>
 <div class="about">
-<p class="big">I'm a Technical Lead with <b>9+ years</b> in Siebel CRM. I like turning <b>complex rules</b> into systems that work, and <b>repetitive work</b> into tools.</p>
-<ol class="tl">
-<li><time>2026</time>MVP Award, Speridian</li><li><time>2025</time>MVP Award, Speridian</li><li><time>2023</time>Spot Award, Speridian</li><li><time>2022</time>MVP Award, Speridian</li><li><time>2020 to now</time>Technical Lead and Senior Siebel Developer, Speridian Technologies</li><li><time>2016 to 2020</time>Siebel Developer, Benefitalign Technologies</li><li><time>2015</time>Master of Computer Applications, Anna University</li><li><time>2013</time>Bachelor of Computer Applications, Mahatma Gandhi University</li>
+<p class="big rv">I'm a Technical Lead with <b>9+ years</b> in Siebel CRM. I like turning <b>complex rules</b> into systems that work, and <b>repetitive work</b> into tools.</p>
+<ol class="tl rv">
+<li style="--c:var(--amber)"><div class="tl-card"><div class="tl-meta"><time>2026</time><span class="tl-tag">Award</span></div>MVP Award, Speridian</div></li>
+<li style="--c:var(--amber)"><div class="tl-card"><div class="tl-meta"><time>2025</time><span class="tl-tag">Award</span></div>MVP Award, Speridian</div></li>
+<li style="--c:var(--amber)"><div class="tl-card"><div class="tl-meta"><time>2023</time><span class="tl-tag">Award</span></div>Spot Award, Speridian</div></li>
+<li style="--c:var(--amber)"><div class="tl-card"><div class="tl-meta"><time>2022</time><span class="tl-tag">Award</span></div>MVP Award, Speridian</div></li>
+<li style="--c:var(--blue)"><div class="tl-card"><div class="tl-meta"><time>2020 to now</time><span class="tl-tag">Career</span></div>Technical Lead and Senior Siebel Developer, Speridian Technologies</div></li>
+<li style="--c:var(--blue)"><div class="tl-card"><div class="tl-meta"><time>2016 to 2020</time><span class="tl-tag">Career</span></div>Siebel Developer, Benefitalign Technologies</div></li>
+<li style="--c:var(--teal)"><div class="tl-card"><div class="tl-meta"><time>2015</time><span class="tl-tag">Degree</span></div>Master of Computer Applications, Anna University</div></li>
+<li style="--c:var(--teal)"><div class="tl-card"><div class="tl-meta"><time>2013</time><span class="tl-tag">Degree</span></div>Bachelor of Computer Applications, Mahatma Gandhi University</div></li>
 </ol></div>
 <div class="skills-wrap" id="skill-matrix">
 <div class="skills-head">
@@ -330,27 +404,54 @@ HAVING COUNT(*) &gt; 3;</pre></div><p class="note">Illustrative demo</p></div></
 </div></section>
 
 <style>
-form{margin-top:40px;display:grid;gap:22px;max-width:720px}
-label{font-size:14px;color:var(--mute)}
-input,textarea{display:block;width:100%;background:transparent;border:0;border-bottom:2px solid var(--line);color:var(--ink);font:400 19px Sora,system-ui,sans-serif;padding:10px 0;transition:border-color .3s}
-input:focus,textarea:focus{border-color:var(--pink);outline:none}
-textarea{resize:vertical}
-.row{display:flex;gap:14px;flex-wrap:wrap}
-.direct{margin-top:48px;display:flex;gap:12px 32px;flex-wrap:wrap;overflow-wrap:anywhere}
-footer{margin-top:100px;border-top:1px solid var(--line);padding:30px 0 90px;font-size:14px;color:var(--mute)}
+.contact-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;margin-top:44px;align-items:start}
+.contact-card{background:color-mix(in srgb,var(--panel) 84%,transparent);border:1px solid var(--line);border-top:3px solid var(--pink);border-radius:24px;padding:clamp(24px,3.5vw,38px);backdrop-filter:blur(12px)}
+form{display:grid;gap:20px}
+label{font:600 11px/1.4 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+input,textarea{display:block;width:100%;margin-top:8px;background:color-mix(in srgb,var(--bg) 78%,transparent);border:1px solid var(--line);border-radius:14px;color:var(--ink);font:400 16px/1.5 Sora,system-ui,sans-serif;padding:13px 16px;transition:border-color .25s,box-shadow .25s}
+input:focus,textarea:focus{border-color:var(--pink);box-shadow:0 0 0 3px color-mix(in srgb,var(--pink) 20%,transparent);outline:none}
+textarea{resize:vertical;min-height:110px}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:4px}
+#status{font-size:13.5px;color:var(--teal);min-height:1.4em}
+.direct-cards{display:grid;gap:12px}
+.dcard{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 20px;border-radius:18px;border:1px solid var(--line);background:color-mix(in srgb,var(--panel) 76%,transparent);backdrop-filter:blur(10px);text-decoration:none;transition:border-color .24s,transform .24s,box-shadow .24s}
+.dcard:hover{border-color:var(--c,var(--blue));transform:translateY(-2px);box-shadow:0 16px 36px -22px var(--c,var(--blue))}
+.dcard-info small{display:block;font:600 10.5px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--c,var(--blue));margin-bottom:6px}
+.dcard-info span{font:600 15px/1.3 Sora,system-ui,sans-serif;color:var(--ink);overflow-wrap:anywhere}
+.dcard-arr{font-size:18px;color:var(--c,var(--blue));flex-shrink:0}
+.dcard-btn{background:color-mix(in srgb,var(--bg) 82%,transparent);border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:7px 13px;font:600 11.5px/1 Sora,system-ui,sans-serif;cursor:pointer;flex-shrink:0;transition:.2s}
+.dcard-btn:hover{border-color:var(--teal);color:var(--teal)}
+footer{margin-top:100px;border-top:1px solid color-mix(in srgb,var(--line) 85%,transparent);padding:32px 0 44px;font-size:14px;color:var(--mute)}
+.foot-inner{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.foot-links{display:flex;gap:20px;flex-wrap:wrap}
+.foot-links a{text-decoration:none;transition:color .2s}.foot-links a:hover{color:var(--ink)}
+.foot-top{border:1px solid var(--line);border-radius:99px;padding:8px 16px;text-decoration:none;color:var(--ink);font-size:12.5px;font-weight:600;transition:.2s}
+.foot-top:hover{border-color:var(--blue);color:var(--blue)}
+@media(max-width:860px){.contact-grid{grid-template-columns:1fr}}
 </style>
 <section id="contact" data-shape="4"><div class="wrap">
-<h2>Let's talk.</h2>
+<div class="sec-eye rv" style="--c:var(--teal)">Get In Touch</div>
+<h2 class="rv">Let's talk.</h2>
+<p class="lead rv">Have a challenging Siebel programme, integration puzzle, or automation idea? Drop a message or reach out directly.</p>
+<div class="contact-grid">
+<div class="contact-card rv">
 <form id="form">
-<label>Your name<input id="name" autocomplete="name" required></label>
-<label>Message<textarea id="msg" rows="3" required></textarea></label>
+<label>Your name<input id="name" autocomplete="name" placeholder="Jane Doe" required></label>
+<label>Message<textarea id="msg" rows="4" placeholder="Tell me about your project or role..." required></textarea></label>
 <div class="row"><button class="pill solid" type="submit">Open in email app</button><button class="pill" type="button" id="copy">Copy message</button></div>
 <p id="status" role="status"></p>
 </form>
-<p class="direct"><a href="https://www.linkedin.com/in/aby999/" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:aby.jo.me@gmail.com">aby.jo.me@gmail.com</a><a href="tel:+917907238508">+91 79072 38508</a><a href="tel:+919995723251">+91 99957 23251</a></p>
+</div>
+<div class="direct-cards rv">
+<div class="dcard" style="--c:var(--blue)"><a href="mailto:aby.jo.me@gmail.com" style="text-decoration:none;flex:1;min-width:0"><div class="dcard-info"><small>Email</small><span>aby.jo.me@gmail.com</span></div></a><button class="dcard-btn" type="button" id="copy-email">Copy</button></div>
+<a class="dcard" style="--c:var(--teal)" href="tel:+917907238508"><div class="dcard-info"><small>Phone &middot; Primary</small><span>+91 79072 38508</span></div><span class="dcard-arr" aria-hidden="true">↗</span></a>
+<a class="dcard" style="--c:var(--violet)" href="tel:+919995723251"><div class="dcard-info"><small>Phone &middot; Alternate</small><span>+91 99957 23251</span></div><span class="dcard-arr" aria-hidden="true">↗</span></a>
+<a class="dcard" style="--c:var(--pink)" href="https://www.linkedin.com/in/aby999/" target="_blank" rel="noopener"><div class="dcard-info"><small>LinkedIn</small><span>linkedin.com/in/aby999</span></div><span class="dcard-arr" aria-hidden="true">↗</span></a>
+</div>
+</div>
 </div></section>
 </main>
-<footer><div class="wrap">© 2026 Aby Jose. <a href="#home">Back to top</a></div></footer>
+<footer><div class="wrap foot-inner"><span>© 2026 Aby Jose &middot; Technical Lead, Siebel CRM</span><div class="foot-links"><a href="#cases">Projects</a><a href="#apps">Apps</a><a href="#process">Process</a><a href="#about">About</a><a href="#contact">Contact</a></div><a class="foot-top" href="#home">Back to top ↑</a></div></footer>
 
 <script>
 const $=i=>document.getElementById(i),all=s=>[...document.querySelectorAll(s)];
@@ -379,13 +480,18 @@ const S=[
 ['Integrate','var(--coral)','Siebel EAI with XML, SOAP and REST services, plus EIM data migration backed by tuned Oracle SQL.'],
 ['Test','var(--amber)','I review unit test cases and guide issue analysis through system integration and user acceptance testing.'],
 ['Support','var(--teal)','Production support, defect resolution and knowledge transfer, while mentoring developers across onshore and offshore teams.']];
-$('steps').innerHTML=S.map((s,i)=>`<button type="button" data-i="${i}" style="--c:${s[1]}">${s[0]}</button>`).join('');
+$('steps').innerHTML=S.map((s,i)=>`<button type="button" data-i="${i}" style="--c:${s[1]}"><b>0${i+1}</b><span>${s[0]}</span></button>`).join('');
 const btns=[...$('steps').children],run=$('run');
-function show(i){btns.forEach((b,n)=>b.setAttribute('aria-pressed',n===i));$('detail').innerHTML=`<h3 style="color:${S[i][1]}">${S[i][0]}</h3><p>${S[i][2]}</p>`}
-function stop(){clearInterval(timer);timer=null;run.textContent='Run the workflow'}
-$('steps').onclick=e=>{const b=e.target.closest('button');if(b){stop();show(+b.dataset.i)}};
-run.onclick=()=>{if(timer)return stop();let i=0;show(0);run.textContent='Stop';timer=setInterval(()=>{show(++i);if(i===5)stop()},2000)};
-show(0);
+function show(i,playing){
+  btns.forEach((b,n)=>{b.setAttribute('aria-pressed',n===i);b.classList.toggle('done',n<i)});
+  $('pipe-fill').style.width=(i/(S.length-1)*100)+'%';
+  const d=$('detail');d.style.setProperty('--c',S[i][1]);
+  d.innerHTML=`<span class="detail-tag">Stage 0${i+1} / 0${S.length}</span><h3 style="color:${S[i][1]}">${S[i][0]}</h3><p>${S[i][2]}</p><span class="detail-wm" aria-hidden="true">0${i+1}</span><div class="detail-bar${playing?' run':''}"><i></i></div>`;
+}
+function stop(){clearInterval(timer);timer=null;run.textContent='Run the workflow';const bar=$('detail').querySelector('.detail-bar');if(bar)bar.classList.remove('run')}
+$('steps').onclick=e=>{const b=e.target.closest('button');if(b){stop();show(+b.dataset.i,false)}};
+run.onclick=()=>{if(timer)return stop();let i=0;show(0,true);run.textContent='Stop';timer=setInterval(()=>{if(++i>=S.length)return stop();show(i,true)},2000)};
+show(0,false);
 /* demos */
 const demos=all('[data-demo]').map(el=>{const d={el,n:0,seen:false};
   if(el.dataset.demo==='sql'){const pre=el.querySelector('pre'),full=pre.textContent;pre.style.minHeight=pre.offsetHeight+'px';d.len=full.length+40;d.draw=n=>pre.textContent=full.slice(0,n)}
@@ -397,7 +503,20 @@ setInterval(()=>{demos.forEach(d=>{if(d.seen){d.n=(d.n+1)%(d.len+30);d.draw(d.n)
 all('.tilt').forEach(t=>{t.onpointermove=e=>{if(e.pointerType!=='mouse')return;const r=t.getBoundingClientRect();t.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*12+'deg');t.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*12+'deg')};t.onpointerleave=()=>{t.style.setProperty('--rx','0deg');t.style.setProperty('--ry','0deg')}});
 /* rotating role */
 const roles=['Technical Lead, Siebel CRM','Integration architect','Builder of automation tools','Mentor to developers'];let ri=0;
-setInterval(()=>{$('role').textContent=roles[++ri%roles.length]},2800);
+setInterval(()=>{const el=$('role');el.classList.add('swap');setTimeout(()=>{el.textContent=roles[++ri%roles.length];el.classList.remove('swap')},260)},2800);
+/* copy email shortcut */
+$('copy-email').onclick=async()=>{const b=$('copy-email');try{await navigator.clipboard.writeText('aby.jo.me@gmail.com');b.textContent='Copied!';setTimeout(()=>b.textContent='Copy',1800)}catch{b.textContent='aby.jo.me@gmail.com'}};
+/* project cursor spotlight */
+all('.proj').forEach(p=>{p.onpointermove=e=>{const r=p.getBoundingClientRect();p.style.setProperty('--mx',(e.clientX-r.left)+'px');p.style.setProperty('--my',(e.clientY-r.top)+'px')}});
+/* scroll progress, frosted header, scroll cue & reveals */
+const prog=$('prog'),cue=$('scroll-cue');
+function uiScroll(){const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);prog.style.width=(scrollY/max*100)+'%';hdr.classList.toggle('scrolled',scrollY>36);if(cue)cue.classList.toggle('gone',scrollY>120)}
+addEventListener('scroll',uiScroll,{passive:true});uiScroll();
+const rvs=all('.rv');
+if('IntersectionObserver' in window){const ro=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');ro.unobserve(x.target)}}),{threshold:.08});rvs.forEach(el=>{if(el.getBoundingClientRect().top<innerHeight*1.05)el.classList.add('in');else ro.observe(el)})}else rvs.forEach(el=>el.classList.add('in'));
+/* ambient spotlight */
+const spot=document.querySelector('.spot');
+addEventListener('pointermove',e=>{if(spot){spot.style.setProperty('--px',e.clientX+'px');spot.style.setProperty('--py',e.clientY+'px')}},{passive:true});
 /* contact */
 const text=()=>`Hi Aby,\n\n${$('msg').value}\n\n${$('name').value}`;
 $('form').onsubmit=e=>{e.preventDefault();location.href='mailto:aby.jo.me@gmail.com?subject='+encodeURIComponent('Hello from '+$('name').value)+'&body='+encodeURIComponent(text());$('status').textContent='If no email app opened, copy the message and send it to aby.jo.me@gmail.com.'};
