@@ -22,8 +22,6 @@ section{padding-top:clamp(90px,13vw,180px)}
 .lead{color:var(--mute);max-width:56ch;margin-top:20px}
 .pill{display:inline-block;border:1px solid var(--ink);background:none;color:var(--ink);border-radius:99px;padding:13px 28px;font:600 14px Sora,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:.25s}
 .pill:hover,.pill.solid{background:var(--ink);color:var(--bg)}.pill.solid:hover{background:var(--blue);border-color:var(--blue)}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-.still .bus-pulse,.still .bus-dot{animation-play-state:paused}
 </style>
 </head>
 <body>
@@ -71,7 +69,7 @@ main{overflow-x:clip}
 .stat{position:relative;background:color-mix(in srgb,var(--panel) 78%,transparent);border:1px solid var(--line);border-radius:16px;padding:18px 20px;backdrop-filter:blur(10px);overflow:hidden;transition:border-color .25s,transform .25s}
 .stat::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--c);opacity:.85}
 .stat:hover{border-color:var(--c);transform:translateY(-3px)}
-.stat strong{display:block;font:800 clamp(22px,2.4vw,30px)/1.15 Unbounded,Sora,system-ui,sans-serif;color:var(--ink)}
+.stat strong{display:block;font:800 clamp(19px,2.1vw,28px)/1.15 Unbounded,Sora,system-ui,sans-serif;color:var(--ink);white-space:nowrap}
 .stat strong em{font-style:normal;color:var(--c)}
 .stat span{display:block;margin-top:6px;font-size:13px;color:var(--mute)}
 .bus-card{position:relative;background:color-mix(in srgb,var(--panel) 82%,transparent);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,28px);backdrop-filter:blur(12px);overflow:hidden}
@@ -98,8 +96,8 @@ main{overflow-x:clip}
 <div class="stats">
 <div class="stat" style="--c:var(--blue)"><strong>9<em>+</em> yrs</strong><span>Enterprise Siebel CRM</span></div>
 <div class="stat" style="--c:var(--amber)"><strong>4<em>×</em></strong><span>Speridian recognition awards</span></div>
-<div class="stat" style="--c:var(--violet)"><strong>20m <em>→</em> &lt;1m</strong><span>Test case creation time</span></div>
-<div class="stat" style="--c:var(--teal)"><strong>3d <em>→</em> &lt;2h</strong><span>Design &amp; test scaffolding</span></div>
+<div class="stat" style="--c:var(--violet)"><strong>8.1 <em>→</em> 26.7</strong><span>Siebel versions delivered</span></div>
+<div class="stat" style="--c:var(--teal)"><strong>2</strong><span>US healthcare programmes</span></div>
 </div>
 <div class="bus-card" id="bus">
 <div class="bus-head"><span class="bus-status"><span class="bus-dot" aria-hidden="true"></span>Integration Bus &middot; Hover or click a node</span><span id="bus-count">01 / 10</span></div>
@@ -279,7 +277,6 @@ textarea{resize:vertical}
 .row{display:flex;gap:14px;flex-wrap:wrap}
 .direct{margin-top:48px;display:flex;gap:12px 32px;flex-wrap:wrap;overflow-wrap:anywhere}
 footer{margin-top:100px;border-top:1px solid var(--line);padding:30px 0 90px;font-size:14px;color:var(--mute)}
-#motion{position:fixed;right:14px;bottom:14px;z-index:20;background:var(--panel);padding:8px 16px;font-size:12px;color:var(--ink);border-color:var(--line)}
 </style>
 <section id="contact" data-shape="4"><div class="wrap">
 <h2>Let's talk.</h2>
@@ -293,12 +290,10 @@ footer{margin-top:100px;border-top:1px solid var(--line);padding:30px 0 90px;fon
 </div></section>
 </main>
 <footer><div class="wrap">© 2026 Aby Jose. <a href="#home">Back to top</a></div></footer>
-<button class="pill" id="motion" type="button">Pause motion</button>
 
 <script>
 const $=i=>document.getElementById(i),all=s=>[...document.querySelectorAll(s)];
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let still=reduce,timer;
+let timer;
 /* menu */
 const nav=$('nav'),menu=$('menu');
 function setMenu(o){nav.classList.toggle('open',o);menu.textContent=o?'Close':'Menu';menu.setAttribute('aria-expanded',o)}
@@ -324,14 +319,14 @@ show(0);
 const demos=all('[data-demo]').map(el=>{const d={el,n:0,seen:false};
   if(el.dataset.demo==='sql'){const pre=el.querySelector('pre'),full=pre.textContent;pre.style.minHeight=pre.offsetHeight+'px';d.len=full.length+40;d.draw=n=>pre.textContent=full.slice(0,n)}
   else{const p=[...el.children];d.len=(p.length+4)*12;d.draw=n=>p.forEach((x,i)=>x.classList.toggle('on',n>=(i+1)*12))}
-  d.draw(reduce?d.len:0);return d});
+  d.draw(0);return d});
 if('IntersectionObserver' in window){const v=new IntersectionObserver(es=>es.forEach(x=>demos.find(d=>d.el===x.target).seen=x.isIntersecting));demos.forEach(d=>v.observe(d.el))}
-setInterval(()=>{if(still)return;demos.forEach(d=>{if(d.seen){d.n=(d.n+1)%(d.len+30);d.draw(d.n)}})},60);
+setInterval(()=>{demos.forEach(d=>{if(d.seen){d.n=(d.n+1)%(d.len+30);d.draw(d.n)}})},60);
 /* tilt */
-all('.tilt').forEach(t=>{t.onpointermove=e=>{if(still||e.pointerType!=='mouse')return;const r=t.getBoundingClientRect();t.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*12+'deg');t.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*12+'deg')};t.onpointerleave=()=>{t.style.setProperty('--rx','0deg');t.style.setProperty('--ry','0deg')}});
+all('.tilt').forEach(t=>{t.onpointermove=e=>{if(e.pointerType!=='mouse')return;const r=t.getBoundingClientRect();t.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*12+'deg');t.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*12+'deg')};t.onpointerleave=()=>{t.style.setProperty('--rx','0deg');t.style.setProperty('--ry','0deg')}});
 /* rotating role */
 const roles=['Technical Lead, Siebel CRM','Integration architect','Builder of automation tools','Mentor to developers'];let ri=0;
-setInterval(()=>{if(!still)$('role').textContent=roles[++ri%roles.length]},2800);
+setInterval(()=>{$('role').textContent=roles[++ri%roles.length]},2800);
 /* contact */
 const text=()=>`Hi Aby,\n\n${$('msg').value}\n\n${$('name').value}`;
 $('form').onsubmit=e=>{e.preventDefault();location.href='mailto:aby.jo.me@gmail.com?subject='+encodeURIComponent('Hello from '+$('name').value)+'&body='+encodeURIComponent(text());$('status').textContent='If no email app opened, copy the message and send it to aby.jo.me@gmail.com.'};
@@ -358,7 +353,7 @@ $('bus').onpointerleave=()=>{bHold=false};
 $('bus').onclick=e=>{const b=e.target.closest('.bus-node');if(b){bHold=true;setBus(+b.dataset.b)}};
 $('bus').onfocusin=e=>{const b=e.target.closest('.bus-node');if(b){bHold=true;setBus(+b.dataset.b)}};
 $('bus').onfocusout=()=>{bHold=false};
-setInterval(()=>{if(!still&&!bHold)setBus((bi+1)%B.length)},3200);
+setInterval(()=>{if(!bHold)setBus((bi+1)%B.length)},3200);
 /* skill matrix filter */
 const skTabs=all('#skill-tabs button'),skCards=all('.sk-card');
 $('skill-tabs').onclick=e=>{
@@ -379,7 +374,7 @@ const SH=[initials(),
  make(i=>{const k=i%3,a=Math.random()*TAU,r=i%5?.7:.7*Math.sqrt(Math.random());return[r*Math.cos(a),(k-1)*.55+rnd()*.28,r*Math.sin(a)]}),
  make((i,u)=>{const k=i%2,a=u*TAU*3,y=u*2.4-1.2;return[.55*Math.cos(a+k*Math.PI)+rnd()*.05,y,.55*Math.sin(a+k*Math.PI)+rnd()*.05]})];
 const P=make((i)=>({x:rnd()*5,y:rnd()*5,z:rnd()*5,c:i%5}));
-function size(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);if(still)draw(true)}
+function size(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0)}
 function draw(snap){const wide=W>860,S0=Math.min(W,H)*(wide?.34:.36),cx=wide?W*.72:W*.5,cy=(!wide&&shape===0)?H*.22:H*.5;
   const ang=shape===0?Math.sin(t*.6)*.45:t*.5,ca=Math.cos(ang),sa=Math.sin(ang),al=shape===0?.95:wide?.4:.22;
   x.clearRect(0,0,W,H);
@@ -388,14 +383,12 @@ function draw(snap){const wide=W>860,S0=Math.min(W,H)*(wide?.34:.36),cx=wide?W*.
     const X=p.x*ca+p.z*sa,Z=p.z*ca-p.x*sa,f=3/(3+Z);let sx=cx+X*S0*f,sy=cy+p.y*S0*f;
     const dx=sx-mx,dy=sy-my,q=dx*dx+dy*dy;if(q<8100&&q>0){const m=(90-Math.sqrt(q))/Math.sqrt(q);sx+=dx*m;sy+=dy*m}
     x.globalAlpha=Math.max(.1,Math.min(1,al*f*f*.8));const s=2.4*f;x.fillRect(sx,sy,s,s)}}}
-function loop(){if(!still){t+=.008;draw()}requestAnimationFrame(loop)}
+function loop(){t+=.008;draw();requestAnimationFrame(loop)}
 const secs=all('[data-shape]');
-function onScroll(){let s=0;secs.forEach(e=>{if(e.getBoundingClientRect().top<H*.55)s=+e.dataset.shape});if(s!==shape){shape=s;if(still)draw(true)}}
+function onScroll(){let s=0;secs.forEach(e=>{if(e.getBoundingClientRect().top<H*.55)s=+e.dataset.shape});if(s!==shape)shape=s}
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',size);
 addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});addEventListener('pointerleave',()=>{mx=my=-999});
-function setStill(v){still=v;document.documentElement.classList.toggle('still',v);$('motion').textContent=v?'Play motion':'Pause motion';if(v){stop();draw(true)}}
-$('motion').onclick=()=>setStill(!still);
-size();setStill(reduce);loop();
+size();loop();
 </script>
 </body>
 </html>
