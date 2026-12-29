@@ -81,9 +81,47 @@ header.nav-open #menu{background:var(--ink);border-color:var(--ink);color:var(--
 .nav-meta a:hover{color:var(--teal);border-bottom-color:var(--teal)}
 .nav-hint{font:600 11px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;color:var(--mute);display:inline-flex;align-items:center;gap:8px;margin-top:4px}
 .nav-hint kbd{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:4px 7px}
+/* Tab dock & panels */
+.tab-bar{position:relative;z-index:4;display:flex;align-items:center;gap:2px;padding:5px;border-radius:99px;border:1px solid color-mix(in srgb,var(--line) 90%,transparent);background:color-mix(in srgb,var(--panel) 78%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 12px 32px -18px rgba(0,0,0,.75);transition:opacity .28s,transform .28s}
+header.nav-open .tab-bar{opacity:0;pointer-events:none;transform:translateY(-6px)}
+.tab-ind{position:absolute;top:5px;bottom:5px;left:0;border-radius:99px;background:color-mix(in srgb,var(--tc,var(--blue)) 18%,var(--bg));border:1px solid color-mix(in srgb,var(--tc,var(--blue)) 58%,transparent);box-shadow:0 0 22px -6px var(--tc,var(--blue));pointer-events:none;transition:transform .38s cubic-bezier(.22,1,.36,1),width .38s cubic-bezier(.22,1,.36,1),background .28s,border-color .28s,box-shadow .28s}
+.tab-btn{position:relative;z-index:1;display:inline-flex;align-items:center;gap:7px;background:none;border:0;color:var(--mute);font:600 13px/1 Sora,system-ui,sans-serif;padding:9px 14px;border-radius:99px;cursor:pointer;white-space:nowrap;transition:color .22s}
+.tab-btn i{width:6px;height:6px;border-radius:50%;background:var(--tc);opacity:.4;transition:opacity .22s,box-shadow .22s,transform .22s}
+.tab-btn:hover{color:var(--ink)}
+.tab-btn[aria-selected=true]{color:var(--ink)}
+.tab-btn[aria-selected=true] i{opacity:1;box-shadow:0 0 10px var(--tc);transform:scale(1.15)}
+.tab-panel{display:none}
+.tab-panel.active{display:block;animation:panel-in .48s cubic-bezier(.22,1,.36,1)}
+@keyframes panel-in{from{opacity:0;transform:translateY(18px);filter:blur(4px)}to{opacity:1;transform:none;filter:blur(0)}}
+section.tab-panel{padding-top:clamp(104px,10.5vw,132px);padding-bottom:32px;min-height:calc(100svh - 110px)}
+#panel-home{padding-bottom:24px;min-height:calc(100svh - 110px)}
+.tab-pager{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:clamp(48px,6vw,72px);padding-top:26px;border-top:1px solid color-mix(in srgb,var(--line) 85%,transparent)}
+.pager-btn{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:16px;border:1px solid var(--line);background:color-mix(in srgb,var(--panel) 72%,transparent);color:var(--ink);font:600 13.5px/1.2 Sora,system-ui,sans-serif;cursor:pointer;transition:border-color .22s,transform .22s,box-shadow .22s}
+.pager-btn small{display:block;font:600 10px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
+.pager-btn:hover{border-color:var(--tc,var(--blue));transform:translateY(-2px);box-shadow:0 14px 30px -18px var(--tc,var(--blue))}
+.pager-btn.next{margin-left:auto;text-align:right}
+.pager-count{font:600 11px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;color:var(--mute)}
+.ach-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:42px}
+.ach-card{position:relative;background:color-mix(in srgb,var(--panel) 80%,transparent);border:1px solid var(--line);border-left:3px solid var(--c);border-radius:18px;padding:20px 22px;backdrop-filter:blur(10px);transition:border-color .22s,transform .22s}
+.ach-card:hover{border-color:var(--c);transform:translateY(-2px)}
+.ach-card small{display:inline-flex;align-items:center;gap:7px;font:600 10.5px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--c);margin-bottom:10px}
+.ach-card small::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
+.ach-card p{font-size:15px;line-height:1.58;color:var(--ink)}
+@media(max-width:1040px){.tab-bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none;z-index:25}.tab-bar::-webkit-scrollbar{display:none}header.nav-open .tab-bar{transform:translateX(-50%) translateY(16px)}footer{padding-bottom:84px}}
+@media(max-width:860px){.ach-grid{grid-template-columns:1fr}.pager-count{display:none}}
+@media(max-width:560px){.tab-btn{padding:9px 11px;font-size:12px}}
 @media(max-width:900px){#nav{align-items:flex-start;padding-top:88px}.nav-inner{grid-template-columns:1fr}.nav-preview{display:none}.nav-meta{margin-top:6px}}
 </style>
 <header id="hdr"><a class="logo" href="#home">AJ.</a>
+<div class="tab-bar" id="tab-bar" role="tablist" aria-label="Portfolio sections">
+<span class="tab-ind" id="tab-ind" aria-hidden="true"></span>
+<button class="tab-btn" type="button" role="tab" data-tab="home" style="--tc:var(--blue)" aria-selected="true"><i aria-hidden="true"></i>Home</button>
+<button class="tab-btn" type="button" role="tab" data-tab="cases" style="--tc:var(--violet)" aria-selected="false"><i aria-hidden="true"></i>Projects</button>
+<button class="tab-btn" type="button" role="tab" data-tab="apps" style="--tc:var(--pink)" aria-selected="false"><i aria-hidden="true"></i>Apps</button>
+<button class="tab-btn" type="button" role="tab" data-tab="process" style="--tc:var(--coral)" aria-selected="false"><i aria-hidden="true"></i>Process</button>
+<button class="tab-btn" type="button" role="tab" data-tab="about" style="--tc:var(--amber)" aria-selected="false"><i aria-hidden="true"></i>About</button>
+<button class="tab-btn" type="button" role="tab" data-tab="contact" style="--tc:var(--teal)" aria-selected="false"><i aria-hidden="true"></i>Contact</button>
+</div>
 <nav id="nav" aria-label="Sections">
 <div class="nav-inner">
 <div>
@@ -118,28 +156,24 @@ header.nav-open #menu{background:var(--ink);border-color:var(--ink);color:var(--
 
 <main>
 <style>
-.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:104px;padding-bottom:76px}
-.hero-badge{display:inline-flex;align-items:center;gap:10px;width:max-content;max-width:100%;padding:8px 15px;border-radius:99px;border:1px solid color-mix(in srgb,var(--blue) 42%,var(--line));background:color-mix(in srgb,var(--panel) 74%,transparent);backdrop-filter:blur(10px);font:600 11px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);margin-bottom:26px}
+.hero{position:relative;display:flex;flex-direction:column;justify-content:center;padding-top:clamp(108px,11.5vw,138px);padding-bottom:clamp(28px,4vw,44px)}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;width:max-content;max-width:100%;padding:8px 15px;border-radius:99px;border:1px solid color-mix(in srgb,var(--blue) 42%,var(--line));background:color-mix(in srgb,var(--panel) 74%,transparent);backdrop-filter:blur(10px);font:600 11px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);margin-bottom:22px}
 .hero-badge i{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 12px var(--teal);animation:bus-blink 2s ease-in-out infinite}
-.hero h1{font-size:clamp(58px,11vw,164px)}
+.hero h1{font-size:clamp(54px,9.5vw,144px)}
 .hero h1 span{display:block;width:max-content;max-width:100%}
 .hero h1 span+span{background:linear-gradient(110deg,var(--blue) 0%,var(--violet) 48%,var(--pink) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero .role{display:flex;align-items:center;gap:4px;font:500 clamp(16px,2.2vw,26px)/1.5 Unbounded,system-ui,sans-serif;margin:28px 0 8px;color:var(--blue);min-height:1.5em;transition:opacity .28s,transform .28s}
+.hero .role{display:flex;align-items:center;gap:4px;font:500 clamp(16px,2vw,24px)/1.5 Unbounded,system-ui,sans-serif;margin:22px 0 6px;color:var(--blue);min-height:1.5em;transition:opacity .28s,transform .28s}
 .hero .role.swap{opacity:0;transform:translateY(6px)}
-.hero .acts{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
-.scroll-cue{position:absolute;left:clamp(20px,4vw,48px);bottom:28px;display:inline-flex;align-items:center;gap:10px;font:600 11px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);transition:opacity .35s}
-.scroll-cue.gone{opacity:0;pointer-events:none}
-.scroll-cue b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:99px;border:1px solid var(--line);font:400 13px/1 Sora,system-ui,sans-serif;color:var(--ink);animation:cue-bob 1.8s ease-in-out infinite}
-@keyframes cue-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
-@media(max-width:860px){.hero{justify-content:flex-end}.scroll-cue{display:none}}
+.hero .acts{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
+@media(max-width:860px){.hero{padding-top:96px}}
 </style>
-<section class="hero wrap" id="home" data-shape="0">
+<div class="tab-panel active" id="panel-home" data-tab="home" role="tabpanel">
+<section class="hero wrap" id="home" style="padding-top:clamp(108px,11.5vw,138px);min-height:auto">
 <div class="hero-badge"><i aria-hidden="true"></i>Siebel CRM &middot; Enterprise Integration &middot; Automation</div>
 <h1><span>Aby</span><span>Jose</span></h1>
 <p class="role" id="role">Technical Lead, Siebel CRM</p>
 <p class="lead">I build enterprise CRM for healthcare and the public sector, connect it to everything around it, and write the tools that make my team faster.</p>
-<div class="acts"><a class="pill solid" href="#cases">See my work</a><a class="pill" href="#about">About me</a></div>
-<a class="scroll-cue" id="scroll-cue" href="#cases">Scroll to explore<b aria-hidden="true">↓</b></a>
+<div class="acts"><a class="pill solid" href="#cases">Explore projects →</a><a class="pill" href="#about">About me</a></div>
 </section>
 
 <style>
@@ -191,6 +225,7 @@ main{overflow-x:clip}
 </div>
 </div>
 </div>
+</div>
 
 <style>
 .proj{position:relative;display:grid;grid-template-columns:1.05fr 1.15fr;gap:28px 52px;margin-top:48px;background:color-mix(in srgb,var(--panel) 84%,transparent);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:24px;padding:clamp(24px,4vw,46px);backdrop-filter:blur(12px);overflow:hidden;box-shadow:0 28px 70px -36px color-mix(in srgb,var(--c) 55%,transparent);transition:border-color .28s,transform .28s}
@@ -238,7 +273,7 @@ main{overflow-x:clip}
 .note{font-size:12px;color:var(--mute);margin-top:12px}
 @media(max-width:860px){.case{grid-template-columns:1fr}.case:nth-of-type(odd) .vis{order:0}}
 </style>
-<section id="cases" data-shape="1"><div class="wrap">
+<section class="tab-panel" id="cases" data-tab="cases" role="tabpanel"><div class="wrap">
 <div class="sec-eye rv" style="--c:var(--blue)">Selected Work &middot; 02 Programmes</div>
 <h2 class="rv">Company projects.</h2>
 <p class="lead rv">Client programmes I've worked on as part of my company.</p>
@@ -249,7 +284,7 @@ main{overflow-x:clip}
 
 </div></section>
 
-<section id="apps" data-shape="1"><div class="wrap">
+<section class="tab-panel" id="apps" data-tab="apps" role="tabpanel"><div class="wrap">
 <div class="sec-eye rv" style="--c:var(--pink)">Self-Built Tooling &middot; 03 Apps</div>
 <h2 class="rv">Apps I built.</h2>
 <p class="lead rv">Three tools I built myself to make everyday work easier.</p>
@@ -295,7 +330,7 @@ HAVING COUNT(*) &gt; 3;</pre></div><p class="note">Illustrative demo</p></div></
 @media(max-width:900px){.steps{grid-template-columns:repeat(3,1fr)}.pipe-rail{display:none}}
 @media(max-width:520px){.steps{grid-template-columns:repeat(2,1fr)}}
 </style>
-<section id="process" data-shape="2"><div class="wrap">
+<section class="tab-panel" id="process" data-tab="process" role="tabpanel"><div class="wrap">
 <div class="sec-eye rv" style="--c:var(--coral)">Delivery Pipeline &middot; 06 Stages</div>
 <h2 class="rv">How I ship.</h2>
 <p class="lead rv">Six steps from a first conversation to a system in production. Pick one, or run them all.</p>
@@ -344,7 +379,7 @@ HAVING COUNT(*) &gt; 3;</pre></div><p class="note">Illustrative demo</p></div></
 .sk-pills span:hover::before{background:#111219;box-shadow:none}
 @media(max-width:860px){.about{grid-template-columns:1fr}.skill-grid{grid-template-columns:1fr}}
 </style>
-<section id="about" data-shape="3"><div class="wrap">
+<section class="tab-panel" id="about" data-tab="about" role="tabpanel"><div class="wrap">
 <div class="sec-eye rv" style="--c:var(--amber)">Profile &middot; Experience &amp; Recognition</div>
 <h2 class="rv">About me.</h2>
 <div class="about">
@@ -359,6 +394,10 @@ HAVING COUNT(*) &gt; 3;</pre></div><p class="note">Illustrative demo</p></div></
 <li style="--c:var(--teal)"><div class="tl-card"><div class="tl-meta"><time>2015</time><span class="tl-tag">Degree</span></div>Master of Computer Applications, Anna University</div></li>
 <li style="--c:var(--teal)"><div class="tl-card"><div class="tl-meta"><time>2013</time><span class="tl-tag">Degree</span></div>Bachelor of Computer Applications, Mahatma Gandhi University</div></li>
 </ol></div>
+<div class="ach-grid rv">
+<div class="ach-card" style="--c:var(--teal)"><small>Key Achievement</small><p>Built a Python-based test automation utility actively used by the testing team to streamline test execution and improve QA efficiency.</p></div>
+<div class="ach-card" style="--c:var(--amber)"><small>Recognition</small><p>Earned client appreciation across multiple project milestones for delivering high-quality enterprise solutions and reliable support.</p></div>
+</div>
 <div class="skills-wrap" id="skill-matrix">
 <div class="skills-head">
 <span class="skills-label">Capability Matrix &middot; 16 Core Skills</span>
@@ -429,7 +468,7 @@ footer{margin-top:100px;border-top:1px solid color-mix(in srgb,var(--line) 85%,t
 .foot-top:hover{border-color:var(--blue);color:var(--blue)}
 @media(max-width:860px){.contact-grid{grid-template-columns:1fr}}
 </style>
-<section id="contact" data-shape="4"><div class="wrap">
+<section class="tab-panel" id="contact" data-tab="contact" role="tabpanel"><div class="wrap">
 <div class="sec-eye rv" style="--c:var(--teal)">Get In Touch</div>
 <h2 class="rv">Let's talk.</h2>
 <p class="lead rv">Have a challenging Siebel programme, integration puzzle, or automation idea? Drop a message or reach out directly.</p>
@@ -508,9 +547,9 @@ setInterval(()=>{const el=$('role');el.classList.add('swap');setTimeout(()=>{el.
 $('copy-email').onclick=async()=>{const b=$('copy-email');try{await navigator.clipboard.writeText('aby.jo.me@gmail.com');b.textContent='Copied!';setTimeout(()=>b.textContent='Copy',1800)}catch{b.textContent='aby.jo.me@gmail.com'}};
 /* project cursor spotlight */
 all('.proj').forEach(p=>{p.onpointermove=e=>{const r=p.getBoundingClientRect();p.style.setProperty('--mx',(e.clientX-r.left)+'px');p.style.setProperty('--my',(e.clientY-r.top)+'px')}});
-/* scroll progress, frosted header, scroll cue & reveals */
-const prog=$('prog'),cue=$('scroll-cue');
-function uiScroll(){const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);prog.style.width=(scrollY/max*100)+'%';hdr.classList.toggle('scrolled',scrollY>36);if(cue)cue.classList.toggle('gone',scrollY>120)}
+/* scroll progress, frosted header & reveals */
+const prog=$('prog');
+function uiScroll(){const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);prog.style.width=(max<=1?0:(scrollY/max*100))+'%';hdr.classList.toggle('scrolled',scrollY>24)}
 addEventListener('scroll',uiScroll,{passive:true});uiScroll();
 const rvs=all('.rv');
 if('IntersectionObserver' in window){const ro=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');ro.unobserve(x.target)}}),{threshold:.08});rvs.forEach(el=>{if(el.getBoundingClientRect().top<innerHeight*1.05)el.classList.add('in');else ro.observe(el)})}else rvs.forEach(el=>el.classList.add('in'));
@@ -574,11 +613,71 @@ function draw(snap){const wide=W>860,S0=Math.min(W,H)*(wide?.34:.36),cx=wide?W*.
     const dx=sx-mx,dy=sy-my,q=dx*dx+dy*dy;if(q<8100&&q>0){const m=(90-Math.sqrt(q))/Math.sqrt(q);sx+=dx*m;sy+=dy*m}
     x.globalAlpha=Math.max(.1,Math.min(1,al*f*f*.8));const s=2.4*f;x.fillRect(sx,sy,s,s)}}}
 function loop(){t+=.008;draw();requestAnimationFrame(loop)}
-const secs=all('[data-shape]');
-function onScroll(){let s=0;secs.forEach(e=>{if(e.getBoundingClientRect().top<H*.55)s=+e.dataset.shape});if(s!==shape)shape=s}
-addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',size);
+/* Creative Tab SPA Controller */
+const TABS=[
+  {id:'home',label:'Home',col:'var(--blue)',shape:0},
+  {id:'cases',label:'Projects',col:'var(--violet)',shape:1},
+  {id:'apps',label:'Apps',col:'var(--pink)',shape:1},
+  {id:'process',label:'Process',col:'var(--coral)',shape:2},
+  {id:'about',label:'About',col:'var(--amber)',shape:3},
+  {id:'contact',label:'Contact',col:'var(--teal)',shape:4}
+];
+const tabBar=$('tab-bar'),tabInd=$('tab-ind'),tabBtns=all('.tab-btn'),tabPanels=all('.tab-panel');
+let curTab='home';
+function moveTabInd(btn){
+  if(!btn)return;
+  const col=btn.style.getPropertyValue('--tc')||'var(--blue)';
+  tabInd.style.setProperty('--tc',col);
+  tabInd.style.width=btn.offsetWidth+'px';
+  tabInd.style.transform=`translateX(${btn.offsetLeft}px)`;
+}
+/* Inject Prev/Next chapter switcher at bottom of every tab panel */
+TABS.forEach((tb,i)=>{
+  const panel=tabPanels.find(p=>p.dataset.tab===tb.id);if(!panel)return;
+  const host=panel.querySelector(':scope > .wrap')||panel;
+  const prev=i>0?TABS[i-1]:null,next=i<TABS.length-1?TABS[i+1]:null;
+  const pager=document.createElement('div');pager.className='tab-pager';
+  pager.innerHTML=(prev?`<button class="pager-btn prev" type="button" data-go="${prev.id}" style="--tc:${prev.col}">← <span><small>Previous</small>${prev.label}</span></button>`:'<span></span>')
+    +`<span class="pager-count">0${i+1} / 0${TABS.length}</span>`
+    +(next?`<button class="pager-btn next" type="button" data-go="${next.id}" style="--tc:${next.col}"><span><small>Next</small>${next.label}</span> →</button>`:'<span></span>');
+  pager.onclick=e=>{const g=e.target.closest('[data-go]');if(g)switchTab(g.dataset.go,true)};
+  if(host===panel){const w=document.createElement('div');w.className='wrap';w.appendChild(pager);host.appendChild(w)}else host.appendChild(pager);
+});
+function switchTab(id,pushHash){
+  const idx=TABS.findIndex(tb=>tb.id===id);
+  const tb=TABS[idx>=0?idx:0];
+  curTab=tb.id;
+  shape=tb.shape;
+  tabBtns.forEach(b=>{const on=b.dataset.tab===tb.id;b.setAttribute('aria-selected',on);if(on){moveTabInd(b);if(tabBar.scrollWidth>tabBar.clientWidth)b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})}});
+  tabPanels.forEach(p=>{const on=p.dataset.tab===tb.id;p.classList.toggle('active',on);if(on)p.querySelectorAll('.rv').forEach(el=>el.classList.add('in'))});
+  if(idx>=0)setNavPrev(idx);
+  if(pushHash&&location.hash!=='#'+tb.id)history.replaceState(null,'','#'+tb.id);
+  scrollTo({top:0,behavior:'instant'});
+  uiScroll();
+  if(tb.id==='apps')demos.forEach(d=>d.seen=true);
+}
+tabBar.onclick=e=>{const b=e.target.closest('.tab-btn');if(b)switchTab(b.dataset.tab,true)};
+tabBar.onkeydown=e=>{
+  if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+  e.preventDefault();
+  const i=TABS.findIndex(tb=>tb.id===curTab);
+  const ni=(i+(e.key==='ArrowRight'?1:TABS.length-1))%TABS.length;
+  switchTab(TABS[ni].id,true);
+  tabBtns[ni].focus();
+};
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]');
+  if(!a)return;
+  const target=a.getAttribute('href').slice(1);
+  if(TABS.some(tb=>tb.id===target)){e.preventDefault();setMenu(false);switchTab(target,true)}
+});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(TABS.some(tb=>tb.id===h))switchTab(h,false)});
+addEventListener('resize',()=>{size();moveTabInd(tabBtns.find(b=>b.dataset.tab===curTab))});
 addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});addEventListener('pointerleave',()=>{mx=my=-999});
-size();loop();
+const initHash=location.hash.slice(1);
+size();switchTab(TABS.some(tb=>tb.id===initHash)?initHash:'home',false);
+if(document.fonts?.ready)document.fonts.ready.then(()=>moveTabInd(tabBtns.find(b=>b.dataset.tab===curTab)));
+loop();
 </script>
 </body>
 </html>
