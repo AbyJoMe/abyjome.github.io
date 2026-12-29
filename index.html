@@ -634,14 +634,14 @@ function moveTabInd(btn){
 /* Inject Prev/Next chapter switcher at bottom of every tab panel */
 TABS.forEach((tb,i)=>{
   const panel=tabPanels.find(p=>p.dataset.tab===tb.id);if(!panel)return;
-  const host=panel.querySelector(':scope > .wrap')||panel;
+  const host=panel.tagName==='SECTION'?panel.querySelector(':scope > .wrap'):null;
   const prev=i>0?TABS[i-1]:null,next=i<TABS.length-1?TABS[i+1]:null;
   const pager=document.createElement('div');pager.className='tab-pager';
   pager.innerHTML=(prev?`<button class="pager-btn prev" type="button" data-go="${prev.id}" style="--tc:${prev.col}">← <span><small>Previous</small>${prev.label}</span></button>`:'<span></span>')
     +`<span class="pager-count">0${i+1} / 0${TABS.length}</span>`
     +(next?`<button class="pager-btn next" type="button" data-go="${next.id}" style="--tc:${next.col}"><span><small>Next</small>${next.label}</span> →</button>`:'<span></span>');
   pager.onclick=e=>{const g=e.target.closest('[data-go]');if(g)switchTab(g.dataset.go,true)};
-  if(host===panel){const w=document.createElement('div');w.className='wrap';w.appendChild(pager);host.appendChild(w)}else host.appendChild(pager);
+  if(host)host.appendChild(pager);else{const w=document.createElement('div');w.className='wrap';w.appendChild(pager);panel.appendChild(w)}
 });
 function switchTab(id,pushHash){
   const idx=TABS.findIndex(tb=>tb.id===id);
